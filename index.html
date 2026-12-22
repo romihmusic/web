@@ -58,7 +58,12 @@
     <ul class="upcoming-list" id="upcomingList"></ul>
   </section>
       
-      <div class="duality">
+    </div>
+  </section>
+
+  <section class="shows-section">
+    <div class="section-heading"><h2>Selected <span class="script">nights</span></h2></div>
+    <div class="duality">
         <p class="duality-label">Pick a feel</p>
         <button class="toggle" id="dualityToggle" aria-pressed="false" aria-label="Toggle between chain and bow shows">
           <span class="toggle-icon chain">⛓️</span>
@@ -67,16 +72,19 @@
         </button>
         <p class="duality-caption" id="dualityCaption">Showing chain nights.</p>
       </div>
-    </div>
+    <div class="show-grid" id="showGrid"></div>
   </section>
 
-  <!-- SHOW ARCHIVE (filtered by toggle) -->
   <section class="shows-section">
-    <div class="section-heading">
-      <p class="eyebrow">THE SETS</p>
-      <h2>Every night, a <span class="script">different</span> one</h2>
+    <div class="section-heading"><p class="eyebrow">ARCHIVE</p><h2>All <span class="script">shows</span></h2></div>
+    <div class="filters">
+      <select id="fYear" aria-label="Year"></select>
+      <select id="fMood" aria-label="Mood"></select>
+      <select id="fGenre" aria-label="Genre"></select>
+      <select id="fCity" aria-label="City"></select>
     </div>
-    <div class="show-grid" id="showGrid"></div>
+    <p class="count" id="count"></p>
+    <div id="archive"></div>
   </section>
 
   <footer>© ROMIH — ALL RIGHTS RESERVED</footer>

@@ -57,62 +57,75 @@ function initPhotoStrip(){
 }
 initPhotoStrip();
 
-/* ---------------- render shows ---------------- */
+/* ---------------- highlights ---------------- */
+function mediaLinks(show){
+  return show.media.map(m => `<a class="media-chip" href="${m.url}" target="_blank" rel="noopener">${m.label} ↗</a>`).join('');
+}
 const showGrid = document.getElementById('showGrid');
 let currentMood = 'chain';
-
-function renderShows(){
-  showGrid.innerHTML = '';
-  const filtered = SHOWS.filter(s => s.mood === currentMood);
-  if(filtered.length === 0){
-    showGrid.innerHTML = '<p class="no-shows">No shows here yet — check the other side.</p>';
-    return;
-  }
-  filtered.forEach((show, i) => {
-    const card = document.createElement('div');
-    card.className = 'show-card';
-    card.style.animationDelay = (i * 0.06) + 's';
-
-    const cover = document.createElement('div');
-    cover.className = 'show-cover';
-    if(show.photos.length){
-      cover.innerHTML = `<img src="${show.photos[0]}" alt="${show.title}">`;
-      if(show.photos.length > 1){
-        cover.innerHTML += `<span class="photo-count">+${show.photos.length - 1}</span>`;
-      }
-      cover.addEventListener('click', () => openLightbox(show, 0));
-    } else {
-      cover.innerHTML = `<div class="show-cover-empty">No photos yet</div>`;
-    }
-
-    const info = document.createElement('div');
-    info.className = 'show-info';
-    const mediaHtml = show.media.map(m =>
-      `<a class="media-chip" href="${m.url}" target="_blank" rel="noopener">${m.label} ↗</a>`
-    ).join('');
-    info.innerHTML = `
-      <div class="show-title">${show.title}</div>
-      <div class="show-meta">${show.venue} · ${show.city}</div>
-      <div class="show-media">${mediaHtml}</div>
-    `;
-
-    card.appendChild(cover);
-    card.appendChild(info);
-    showGrid.appendChild(card);
-  });
+function renderHighlights(){
+showGrid.innerHTML = '';
+SHOWS.filter(s => s.highlight && s.mood === currentMood).forEach(show => {
+  const card = document.createElement('div');
+  card.className = 'show-card';
+  const cover = document.createElement('div');
+  cover.className = 'show-cover';
+  cover.innerHTML = show.photos.length
+    ? `<img src="${show.photos[0]}" alt="${show.title}" loading="lazy" onerror="this.remove()">` + (show.photos.length > 1 ? `<span class="photo-count">+${show.photos.length - 1}</span>` : '')
+    : '<div class="show-cover-empty">No photos yet</div>';
+  if(show.photos.length) cover.addEventListener('click', () => openLightbox(show, 0));
+  const info = document.createElement('div');
+  info.className = 'show-info';
+  info.innerHTML = `<div class="show-title">${show.title}</div><div class="show-meta">${show.venue} · ${show.city}</div><div class="show-media">${mediaLinks(show)}</div>`;
+  card.appendChild(cover);
+  card.appendChild(info);
+  showGrid.appendChild(card);
+});
+if(!showGrid.innerHTML && !SHOWS.some(s => s.highlight && s.mood === currentMood)) showGrid.innerHTML = '<p class="no-shows">No shows here yet — check the other side.</p>';
 }
+renderHighlights();
 
 /* ---------------- toggle ---------------- */
 const toggle = document.getElementById('dualityToggle');
-const caption = document.getElementById('dualityCaption');
 toggle.addEventListener('click', () => {
   const soft = currentMood === 'chain';
   currentMood = soft ? 'bow' : 'chain';
   document.body.classList.toggle('mood-soft', soft);
   toggle.setAttribute('aria-pressed', String(soft));
-  caption.textContent = soft ? 'Showing bow nights.' : 'Showing chain nights.';
-  renderShows();
+  document.getElementById('dualityCaption').textContent = soft ? 'Showing bow nights.' : 'Showing chain nights.';
+  renderHighlights();
 });
+
+/* ---------------- all shows + filters ---------------- */
+const archive = document.getElementById('archive');
+const unique = list => [...new Set(list.filter(Boolean))].sort();
+function makeFilter(id, label, values){
+  const el = document.getElementById(id);
+  el.innerHTML = `<option value="">${label}</option>` + values.map(v => `<option value="${v}">${v}</option>`).join('');
+  el.value = '';
+  el.addEventListener('change', renderArchive);
+  return el;
+}
+const fYear = makeFilter('fYear', 'All years', unique(SHOWS.map(s => s.date.slice(0, 4))).reverse());
+const fMood = makeFilter('fMood', 'All moods', ['chain', 'bow']);
+const fGenre = makeFilter('fGenre', 'All genres', unique(SHOWS.flatMap(s => s.genres)));
+const fCity = makeFilter('fCity', 'All cities', unique(SHOWS.map(s => s.city)));
+
+function renderArchive(){
+  const list = SHOWS.filter(s =>
+    (!fYear.value || s.date.startsWith(fYear.value)) &&
+    (!fMood.value || s.mood === fMood.value) &&
+    (!fGenre.value || s.genres.includes(fGenre.value)) &&
+    (!fCity.value || s.city === fCity.value));
+  document.getElementById('count').textContent = `${list.length} shows`;
+  let year = '', html = '';
+  list.forEach(s => {
+    if(s.date.slice(0, 4) !== year){ year = s.date.slice(0, 4); html += `<h3 class="year">${year}</h3>`; }
+    html += `<div class="row"><span class="row-date">${s.date.slice(5).replace('-', '.')}</span><div><div class="show-title">${s.title}</div><div class="show-meta">${[s.venue, s.city].filter(Boolean).join(' · ')}<br>${s.genres.join(' / ')}</div><div class="show-media">${mediaLinks(s)}</div></div></div>`;
+  });
+  archive.innerHTML = html || '<p class="no-shows">No shows match.</p>';
+}
+renderArchive();
 
 /* ---------------- lightbox ---------------- */
 const lightbox = document.getElementById('lightbox');
@@ -168,4 +181,3 @@ if(UPCOMING.length === 0){
   });
 }
 
-renderShows();

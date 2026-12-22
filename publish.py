@@ -15,11 +15,11 @@ hdd = Path(cfg["photo_root"])
 if not cfg["sheet_csv_url"]:
     raise SystemExit("config.json에 sheet_csv_url을 넣어주세요.")
 if not hdd.is_dir():
-    raise SystemExit(f"하드드라이브를 찾을 수 없어요: {hdd}")
+    print("하드드라이브 없음: 사진은 기존 것을 쓰고 공연 정보만 갱신합니다.")
 
 with urllib.request.urlopen(cfg["sheet_csv_url"], timeout=60) as res:
     reader = csv.DictReader(io.StringIO(res.read().decode("utf-8-sig")))
-need = {"Date", "Show", "Venue", "City", "Publish", "Mood", "Folder"}
+need = {"Genre", "Date", "Show", "Venue", "City", "Publish", "Mood", "Folder"}
 if need - set(reader.fieldnames or []):
     raise SystemExit(f"Web 탭에 없는 열: {need - set(reader.fieldnames or [])}")
 
@@ -57,7 +57,7 @@ def photos(folder):
 shows, upcoming = [], []
 for row in reader:
     r = {k: (v or "").strip() for k, v in row.items() if k}
-    if r["Publish"].lower() != "y":
+    if not r["Show"] or r["Publish"].lower() == "n":
         continue
     day = datetime.strptime(r["Date"], "%m/%d/%Y").date()
     if day >= date.today():
@@ -65,13 +65,15 @@ for row in reader:
                                "venue": r["Venue"], "city": r["City"], "url": r.get("Tickets", "")}))
         continue
     mood = r["Mood"].lower()
-    if mood not in ("chain", "bow"):
+    if mood not in ("chain", "bow", ""):
         raise SystemExit(f"Mood는 chain 또는 bow: {r['Show']}")
     media = [{"label": label, "url": r[col]} for col, label in
              (("YouTube Link", "YouTube"), ("SoundCloud Link", "SoundCloud"))
              if r.get(col, "").startswith("http")]
-    shows.append((day, {"title": r["Show"], "venue": r["Venue"], "city": r["City"], "mood": mood,
-                        "photos": photos(r["Folder"]), "media": media}))
+    shows.append((day, {"date": day.isoformat(), "highlight": r["Publish"].lower() == "y",
+                        "genres": [g.strip() for g in r.get("Genre", "").split(",") if g.strip()],
+                        "title": r["Show"], "venue": "" if r["Venue"] == "N/A" else r["Venue"], "city": r["City"], "mood": mood,
+                        "photos": photos(r["Folder"]) if r["Publish"].lower() == "y" else [], "media": media}))
 
 data = {"SOCIAL_LINKS": cfg["social"], "HERO_PHOTOS": cfg["hero"],
         "SHOWS": [s for _, s in sorted(shows, key=lambda x: x[0], reverse=True)],

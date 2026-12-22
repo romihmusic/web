@@ -297,3 +297,15 @@ footer{ text-align: center; padding: 20px 20px 44px; color: var(--white-faint); 
   *{ transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   .show-card{ opacity: 1; transform: none; }
 }
+
+/* archive */
+.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 16px}
+.filters select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;padding:8px 12px;max-width:100%}
+.filters option{color:#111}
+.count{text-align:center;opacity:.6}
+#archive{max-width:680px;margin:0 auto;padding:0 20px;text-align:left}
+.year{margin:32px 0 8px}
+.row{display:flex;gap:18px;padding:14px 0;border-top:1px solid rgba(128,128,128,.3)}
+.row-date{opacity:.6;min-width:48px}
+
+.shows-section .duality{display:flex;flex-direction:column;align-items:center;margin-bottom:28px}
