@@ -325,3 +325,9 @@ nav{background:linear-gradient(to bottom,rgba(5,4,8,.95) 60%,transparent)}
 .about-text summary::-webkit-details-marker{display:none}
 .about-text .less,.about-text details[open] .more{display:none}
 .about-text details[open] .less{display:inline}
+
+.about{margin:28px 0 8px}
+.about .about-lead{font-size:1.15em}
+
+/* heading accent words match "genres" */
+.section-heading h2 .script{color:var(--pink);font-size:calc(1.35 * clamp(20px,4.4vw,30px))}
