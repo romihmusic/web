@@ -47,6 +47,8 @@ def photos(folder):
         for old in dest.glob("*.jpg"):
             if old not in keep:
                 old.unlink()
+    elif not dest.is_dir() and (ROOT / "images" / "shows" / folder).is_dir():
+        keep = sorted((ROOT / "images" / "shows" / folder).glob("*.jpg"), key=lambda f: (f.stem != "cover", f.name))
     elif dest.is_dir():
         keep = sorted(dest.glob("*.jpg"), key=lambda f: (not f.name.startswith("cover"), f.name))
     else:
@@ -61,7 +63,7 @@ for row in reader:
         continue
     day = datetime.strptime(r["Date"], "%m/%d/%Y").date()
     if day >= date.today():
-        upcoming.append((day, {"day": str(day.day), "mon": day.strftime("%b").upper(),
+        upcoming.append((day, {"date": day.isoformat(), "day": str(day.day), "mon": day.strftime("%b").upper(),
                                "venue": r["Venue"], "city": r["City"], "url": r.get("Tickets", "")}))
         continue
     mood = r["Mood"].lower()

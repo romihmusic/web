@@ -163,10 +163,12 @@ document.addEventListener('keydown', (e) => {
 const upcomingSection = document.querySelector('.upcoming-section');
 const upcomingList = document.getElementById('upcomingList');
 
-if(UPCOMING.length === 0){
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+const nextShows = UPCOMING.filter(u => !u.date || u.date >= today);
+if(nextShows.length === 0){
   upcomingSection.style.display = 'none';
 } else {
-  UPCOMING.forEach(u => {
+  nextShows.forEach(u => {
     const li = document.createElement('li');
     li.className = 'upcoming-item';
     li.innerHTML = `
