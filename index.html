@@ -15,6 +15,12 @@
 
   <nav>
     <img src="images/logo.png" alt="Romih logo">
+    <div class="nav-links">
+      <a href="#upcoming">Upcoming</a>
+      <a href="#selected">Selected</a>
+      <a href="#about">About</a>
+      <a href="#all-shows">All Shows</a>
+    </div>
   </nav>
 
   <section class="hero">
@@ -50,7 +56,7 @@
       </div>
 
   <!-- UPCOMING SHOWS (not filtered — always chronological) -->
-  <section class="upcoming-section">
+  <section class="upcoming-section" id="upcoming">
     <div class="section-heading">
       <p class="eyebrow">UPCOMING</p>
       <h2>Catch the <span class="script">next</span> one</h2>
@@ -61,7 +67,7 @@
     </div>
   </section>
 
-  <section class="shows-section">
+  <section class="shows-section" id="selected">
     <div class="section-heading"><h2>Selected <span class="script">nights</span></h2></div>
     <div class="duality">
         <p class="duality-label">Pick a feel</p>
@@ -70,12 +76,27 @@
           <span class="toggle-icon bow">🎀</span>
           <div class="toggle-knob" id="toggleKnob"></div>
         </button>
-        <p class="duality-caption" id="dualityCaption">Showing chain nights.</p>
+        <p class="duality-caption" id="dualityCaption">Chain nights: Dark. Heavy. Raw.</p>
       </div>
     <div class="show-grid" id="showGrid"></div>
   </section>
 
-  <section class="shows-section">
+  <!-- ABOUT: write the bio between the <p> tags. While empty, the section and its menu link stay hidden. -->
+  <section class="shows-section about" id="about">
+    <div class="section-heading"><p class="eyebrow">ABOUT</p></div>
+    <div class="about-text">
+      <p class="about-lead">Every room deserves its own journey.</p>
+      <p>Romih is a high-energy, versatile DJ who blends electronic genres through intentional storytelling and dynamic mixing.</p>
+      <details id="bioMore">
+        <summary><span class="more">Read more ↓</span><span class="less">Show less ↑</span></summary>
+        <p>Moving between heavy bass, driving house rhythms, vocal-led moments, and subtle influences from her Korean heritage, she creates emotionally engaging sets that are uniquely her own.</p>
+        <p>Within her first year, she performed at leading Portland venues including 45 East, Realm, and Wonderlove. She has since opened for renowned artists such as KSHMR, Cassian, Joshwa, ERO808, and DJ Mandy.</p>
+        <p>Drawing on her background in conference experience design, Romih tailors every performance to the specific event and audience.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="shows-section" id="all-shows">
     <div class="section-heading"><p class="eyebrow">ARCHIVE</p><h2>All <span class="script">shows</span></h2></div>
     <div class="filters">
       <select id="fYear" aria-label="Year"></select>

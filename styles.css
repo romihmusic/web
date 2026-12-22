@@ -47,7 +47,7 @@ body.mood-soft .mood-wash{ opacity: 0.7; }
 nav{
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; justify-content: center;
-  padding: 18px 24px;
+  padding: 14px 16px; flex-direction: column; gap: 10px;
   background: linear-gradient(to bottom, rgba(5,4,8,0.9), transparent);
 }
 nav img{ height: 34px; width: auto; filter: drop-shadow(0 0 10px rgba(0,0,0,0.5)); }
@@ -309,3 +309,19 @@ footer{ text-align: center; padding: 20px 20px 44px; color: var(--white-faint); 
 .row-date{opacity:.6;min-width:48px}
 
 .shows-section .duality{display:flex;flex-direction:column;align-items:center;margin-bottom:28px}
+
+/* navigation */
+html{scroll-behavior:smooth}
+.nav-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.nav-links a{color:#fff;text-decoration:none;opacity:.75;text-shadow:0 1px 6px #000}
+.nav-links a:hover,.nav-links a:focus-visible{opacity:1}
+nav{background:linear-gradient(to bottom,rgba(5,4,8,.95) 60%,transparent)}
+#upcoming,#selected,#about,#all-shows{scroll-margin-top:100px}
+.about-text{max-width:600px;margin:0 auto;padding:0 20px;text-align:center;line-height:1.7}
+
+/* bio */
+.about-lead{font-size:1.35em;font-style:italic}
+.about-text summary{cursor:pointer;list-style:none;opacity:.8;letter-spacing:.08em;padding:8px}
+.about-text summary::-webkit-details-marker{display:none}
+.about-text .less,.about-text details[open] .more{display:none}
+.about-text details[open] .less{display:inline}

@@ -92,7 +92,7 @@ toggle.addEventListener('click', () => {
   currentMood = soft ? 'bow' : 'chain';
   document.body.classList.toggle('mood-soft', soft);
   toggle.setAttribute('aria-pressed', String(soft));
-  document.getElementById('dualityCaption').textContent = soft ? 'Showing bow nights.' : 'Showing chain nights.';
+  document.getElementById('dualityCaption').textContent = soft ? 'Bow nights: Bright. Happy. Uplifting.' : 'Chain nights: Dark. Heavy. Raw.';
   renderHighlights();
 });
 
@@ -183,3 +183,14 @@ if(nextShows.length === 0){
   });
 }
 
+
+/* ---------------- navigation: hide links to empty sections ---------------- */
+const about = document.getElementById('about');
+if(!about.querySelector('.about-text').textContent.trim()){
+  about.style.display = 'none';
+  document.querySelector('.nav-links a[href="#about"]').style.display = 'none';
+}
+if(nextShows.length === 0) document.querySelector('.nav-links a[href="#upcoming"]').style.display = 'none';
+
+/* the About menu link opens the full bio */
+document.querySelector('.nav-links a[href="#about"]').addEventListener('click', () => { document.getElementById('bioMore').open = true; });
